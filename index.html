@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Holly · Global Success 4 · Kì II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a review book for parents and pupils
+   IDEA the printed Holly workbook itself, turned like paper, with play stickers on each listening task
+   PICTURE the open book, as large as the screen allows
+   COLOUR navy desk, white pages, Holly orange for every play button
+   TYPE Baloo 2 + Nunito
+   LAYOUT slim navy bar, book centred below, track list underneath; phone shows one page */
+:root{color-scheme:light;--navy:#16285a;--navy2:#0e1c44;--org:#f37021;--org2:#d95c12;--ink:#16285a;--paper:#fff;--bg:#eef1f7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) 10px max(4vw,16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{font:800 22px/1 "Baloo 2",sans-serif;color:var(--org);letter-spacing:.04em}
+.ttl{font:600 18px/1.1 "Baloo 2",sans-serif}
+.ttl small{display:block;font:400 13px/1.2 Nunito,sans-serif;opacity:.8}
+.nav{display:flex;align-items:center;gap:8px}
+.nav button,.nav select{height:40px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font:700 15px Nunito,sans-serif;padding:0 12px;cursor:pointer}
+.nav select option{color:#16285a}
+.nav button:hover{background:#ffffff2a}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 max(4vw,16px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #ffffff55;background:transparent;color:#fff;font:800 15px "Baloo 2",sans-serif;cursor:pointer;white-space:nowrap}
+.chip:hover{background:#ffffff1f}
+.chip.on{background:var(--org);border-color:var(--org)}
+.pg{font:700 14px Nunito,sans-serif;white-space:nowrap;min-width:64px;text-align:center}
+.stage{padding:18px max(3vw,10px) 8px;display:flex;justify-content:center}
+#book{margin:0 auto}
+.page{background:var(--paper);overflow:hidden}
+.page img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.au{position:absolute;transform:translate(0,-50%);width:3.6%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--org);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 3px #0004;z-index:5;min-width:20px}
+.au.t{background:var(--navy)}
+.au svg{width:52%;height:52%}
+.au:hover{filter:brightness(1.1)}
+.au.on{outline:3px solid #f3702166;animation:pulse 1.2s infinite}
+.au.t.on{outline-color:#16285a55}
+@keyframes pulse{50%{outline-width:6px}}
+@media(prefers-reduced-motion:reduce){.au.on{animation:none}}
+.player{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px #0003;z-index:70}
+.player[hidden]{display:none}
+.player .pp{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:var(--org);color:#fff;display:grid;place-items:center;cursor:pointer}
+.player .pp svg{width:18px;height:18px}
+.pinfo{flex:1;display:grid;gap:4px}
+.pname{font:700 14px/1.2 Nunito,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow{display:flex;align-items:center;gap:8px;font-size:13px}
+.prow input{flex:1;accent-color:var(--org)}
+.tm{white-space:nowrap;font-variant-numeric:tabular-nums}
+.px{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:4px 6px}
+.list{max-width:1100px;margin:8px auto 110px;padding:0 max(4vw,16px)}
+.list h2{font:800 24px/1.1 "Baloo 2",sans-serif;margin:18px 0 10px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.unit{background:#fff;border-radius:12px;padding:12px 14px;border:1px solid #16285a1a}
+.unit b{font:700 16px "Baloo 2",sans-serif;display:block;margin-bottom:6px}
+.trk{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:6px 4px;border-radius:8px;color:var(--ink);font:15px Nunito,sans-serif;text-align:left;cursor:pointer}
+.trk:hover{background:#f3702114}
+.dot{width:22px;height:22px;flex:none;border-radius:50%;background:var(--org);display:grid;place-items:center;color:#fff}
+.dot.t{background:var(--navy)}
+.dot svg{width:11px;height:11px}
+.trk .lbl{flex:1}
+.trk em{font-style:normal;font-size:13px;opacity:.6;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.hint{font-size:14px;opacity:.75;text-align:center;margin:0 16px 4px}
+@media(max-width:600px){.ttl small{display:none}}
+.zoom{position:fixed;inset:0;z-index:60;background:#0b1530;display:flex;flex-direction:column}
+.zoom[hidden]{display:none}
+.zbar{background:var(--navy);display:flex;align-items:center;gap:8px;padding:10px max(4vw,16px);padding-top:max(10px,env(safe-area-inset-top,0px));color:#fff;font:700 15px Nunito,sans-serif}
+.zbar span{margin-right:auto}
+.zbar button{height:40px;min-width:44px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;font:800 18px Nunito,sans-serif;cursor:pointer;padding:0 12px}
+.zbar .zx{background:var(--org);border-color:var(--org)}
+.zbody{flex:1;padding:8px 0 96px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.zbody img{display:block;margin:0 auto 12px;background:#fff;max-width:none;border-radius:6px}
+.zhint{color:#fff;opacity:.85;text-align:center;font:600 14px Nunito,sans-serif;margin:4px 16px 10px}
+@media(orientation:landscape){.zhint{display:none}}
+.zl{display:inline-flex;align-items:center;gap:6px}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none}
+body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@media print{body *{display:none!important}body::after{content:"Tài liệu chỉ xem online - Ngoại ngữ Holly";display:block!important;font:20px sans-serif;padding:40px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <div class="brand"><span class="logo">HOLLY</span><span class="ttl">Global Success 4 · Kì II<small>Unit 11–20 · bấm nút tròn để nghe</small></span></div>
+  <div class="nav">
+    <button id="prev" aria-label="Trang trước">‹</button>
+    <span class="pg" id="pg">1 / 63</span>
+    <button id="next" aria-label="Trang sau">›</button>
+    <button id="zin" aria-label="Phóng to trang" class="zl"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Phóng to</button>
+  </div>
+</div>
+<nav class="chips" id="chips" aria-label="Chọn bài"></nav>
+</header>
+
+<p class="hint">Kéo góc sách hoặc vuốt để lật trang. Nút <b style="color:#f37021">cam</b> là bài nghe, nút <b>xanh</b> là đọc từ vựng, ngữ pháp.</p>
+<div class="stage"><div id="wrap" style="width:100%"><div id="book"></div></div></div>
+
+<section class="list">
+  <h2>Danh sách audio</h2>
+  <div class="legend"><span><i style="background:#f37021"></i>Bài nghe (Listening)</span><span><i style="background:#16285a"></i>Lý thuyết (từ vựng, câu)</span></div>
+  <div class="units" id="units"></div>
+</section>
+
+<div class="player" id="player" hidden>
+  <button class="pp" id="pp" aria-label="Phát / tạm dừng"></button>
+  <div class="pinfo"><div class="pname" id="pname"></div>
+    <div class="prow"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Tua"><span class="tm" id="tm">0:00</span></div></div>
+  <button class="px" id="px" aria-label="Đóng">×</button>
+</div>
+<audio id="aud" preload="none"></audio>
+<div class="zoom" id="zoom" hidden role="dialog" aria-label="Phóng to trang">
+  <div class="zbar"><span id="zt"></span><button id="zm" aria-label="Thu nhỏ">−</button><button id="zp" aria-label="Phóng to">+</button><button id="zx" class="zx" aria-label="Đóng">Đóng</button></div>
+  <div class="zbody" id="zb"></div>
+</div>
+
+<script src="page-flip.js"></script>
+<script>
+{
+const N=30, TR=[{"p": 1, "x": 29.8, "y": 19.05, "f": "GSU4_U11_L1_Vocab", "t": "Unit 11 \u00b7 Vocabulary", "k": "T"}, {"p": 2, "x": 28.1, "y": 68.9, "f": "GSU4_U11_L1_Grammar", "t": "Unit 11 \u00b7 Grammar", "k": "T"}, {"p": 4, "x": 31.2, "y": 20.2, "f": "GSU4_U12_L1_Vocab", "t": "Unit 12 \u00b7 Vocabulary", "k": "T"}, {"p": 5, "x": 28.4, "y": 14.1, "f": "GSU4_U12_L1_Grammar", "t": "Unit 12 \u00b7 Grammar", "k": "T"}, {"p": 7, "x": 33.8, "y": 20.45, "f": "GSU4_U13_L1_Vocab", "t": "Unit 13 \u00b7 Vocabulary", "k": "T"}, {"p": 8, "x": 30.6, "y": 14.25, "f": "GSU4_U13_L1_Grammar", "t": "Unit 13 \u00b7 Grammar", "k": "T"}, {"p": 10, "x": 31.2, "y": 20.0, "f": "GSU4_U14_L1_Vocab", "t": "Unit 14 \u00b7 Vocabulary", "k": "T"}, {"p": 13, "x": 33.8, "y": 21.7, "f": "GSU4_U15_L1_Vocab", "t": "Unit 15 \u00b7 Vocabulary", "k": "T"}, {"p": 14, "x": 30.6, "y": 14.25, "f": "GSU4_U15_L1_Grammar", "t": "Unit 15 \u00b7 Grammar", "k": "T"}, {"p": 16, "x": 33.8, "y": 18.9, "f": "GSU4_U16_L1_Vocab", "t": "Unit 16 \u00b7 Vocabulary", "k": "T"}, {"p": 17, "x": 30.6, "y": 14.25, "f": "GSU4_U16_L1_Grammar", "t": "Unit 16 \u00b7 Grammar", "k": "T"}, {"p": 19, "x": 33.8, "y": 18.9, "f": "GSU4_U17_L1_Vocab", "t": "Unit 17 \u00b7 Vocabulary", "k": "T"}, {"p": 20, "x": 30.6, "y": 51.1, "f": "GSU4_U17_L1_Grammar", "t": "Unit 17 \u00b7 Grammar", "k": "T"}, {"p": 23, "x": 33.8, "y": 20.35, "f": "GSU4_U18_L1_Vocab", "t": "Unit 18 \u00b7 Vocabulary", "k": "T"}, {"p": 24, "x": 30.6, "y": 14.25, "f": "GSU4_U18_L1_Grammar", "t": "Unit 18 \u00b7 Grammar", "k": "T"}, {"p": 26, "x": 33.8, "y": 20.45, "f": "GSU4_U19_L1_Vocab", "t": "Unit 19 \u00b7 Vocabulary", "k": "T"}, {"p": 27, "x": 30.6, "y": 14.25, "f": "GSU4_U19_L1_Grammar", "t": "Unit 19 \u00b7 Grammar", "k": "T"}, {"p": 29, "x": 33.8, "y": 20.45, "f": "GSU4_U20_L1_Vocab", "t": "Unit 20 \u00b7 Vocabulary", "k": "T"}, {"p": 3, "x": 47.6, "y": 55.05, "f": "GSU4_U11_L1_Ex1", "t": "Unit 11 \u00b7 Listening 1", "k": "L"}, {"p": 3, "x": 44.9, "y": 71.9, "f": "GSU4_U11_L1_Ex2", "t": "Unit 11 \u00b7 Listening 2", "k": "L"}, {"p": 6, "x": 67.6, "y": 23.05, "f": "GSU4_U12_L1_Ex1", "t": "Unit 12 \u00b7 Listening 1", "k": "L"}, {"p": 6, "x": 65.3, "y": 50.55, "f": "GSU4_U12_L1_Ex2", "t": "Unit 12 \u00b7 Listening 2", "k": "L"}, {"p": 8, "x": 45.1, "y": 65.5, "f": "GSU4_U13_L1_Ex1", "t": "Unit 13 \u00b7 Listening 1", "k": "L"}, {"p": 8, "x": 67.6, "y": 88.15, "f": "GSU4_U13_L1_Ex2", "t": "Unit 13 \u00b7 Listening 2", "k": "L"}, {"p": 11, "x": 64.0, "y": 62.5, "f": "GSU4_U14_L1_Ex1", "t": "Unit 14 \u00b7 Listening 1", "k": "L"}, {"p": 11, "x": 67.6, "y": 82.1, "f": "GSU4_U14_L1_Ex2", "t": "Unit 14 \u00b7 Listening 2", "k": "L"}, {"p": 15, "x": 47.6, "y": 27.8, "f": "GSU4_U15_L1_Ex1", "t": "Unit 15 \u00b7 Listening 1", "k": "L"}, {"p": 15, "x": 67.6, "y": 41.2, "f": "GSU4_U15_L1_Ex2", "t": "Unit 15 \u00b7 Listening 2", "k": "L"}, {"p": 17, "x": 47.6, "y": 76.45, "f": "GSU4_U16_L1_Ex1", "t": "Unit 16 \u00b7 Listening 1", "k": "L"}, {"p": 18, "x": 67.6, "y": 14.25, "f": "GSU4_U16_L1_Ex2", "t": "Unit 16 \u00b7 Listening 2", "k": "L"}, {"p": 21, "x": 48.8, "y": 58.65, "f": "GSU4_U17_L1_Ex1", "t": "Unit 17 \u00b7 Listening 1", "k": "L"}, {"p": 21, "x": 67.6, "y": 87.4, "f": "GSU4_U17_L1_Ex2", "t": "Unit 17 \u00b7 Listening 2", "k": "L"}, {"p": 25, "x": 56.0, "y": 20.05, "f": "GSU4_U18_L1_Ex1", "t": "Unit 18 \u00b7 Listening 1", "k": "L"}, {"p": 25, "x": 66.3, "y": 50.35, "f": "GSU4_U18_L1_Ex2", "t": "Unit 18 \u00b7 Listening 2", "k": "L"}, {"p": 28, "x": 62.2, "y": 14.25, "f": "GSU4_U19_L1_Ex1", "t": "Unit 19 \u00b7 Listening 1", "k": "L"}, {"p": 28, "x": 67.6, "y": 40.95, "f": "GSU4_U19_L1_Ex2", "t": "Unit 19 \u00b7 Listening 2", "k": "L"}, {"p": 30, "x": 47.6, "y": 27.0, "f": "GSU4_U20_L1_Ex1", "t": "Unit 20 \u00b7 Listening 1", "k": "L"}, {"p": 30, "x": 67.6, "y": 44.5, "f": "GSU4_U20_L1_Ex2", "t": "Unit 20 \u00b7 Listening 2", "k": "L"}];
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+const UNITS=[[1, "Unit 11"], [4, "Unit 12"], [7, "Unit 13"], [10, "Unit 14"], [13, "Unit 15"], [16, "Unit 16"], [19, "Unit 17"], [23, "Unit 18"], [26, "Unit 19"], [29, "Unit 20"]];
+const book=document.getElementById('book'), aud=document.getElementById('aud');
+let cur=null;
+const pagesHtml=[];
+for(let i=1;i<=N;i++){
+  const n=String(i).padStart(2,'0');
+  const btns=TR.filter(t=>t.p===i).map(t=>`<button class="au ${t.k==='T'?'t':''}" data-f="${t.f}" style="left:${t.x}%;top:${t.y}%" aria-label="Nghe ${t.t}" title="${t.t}">${PLAY}</button>`).join('');
+  pagesHtml.push(`<div class="page" data-density="soft"><img src="pages/p-${n}.jpg" alt="Trang ${i}" loading="${i<5?'eager':'lazy'}">${btns}</div>`);
+}
+book.innerHTML=pagesHtml.join('');
+const wrap=document.getElementById('wrap');
+function fit(){const avail=window.innerHeight-document.querySelector('.top').offsetHeight-70;const two=window.innerWidth>=760;const w=Math.max(260,avail)*1275/1650*(two?2:1);wrap.style.maxWidth=Math.round(w)+'px';}
+fit();
+const pf=new St.PageFlip(book,{width:550,height:712,size:"stretch",minWidth:260,maxWidth:900,minHeight:336,maxHeight:1274,showCover:false,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.4,flippingTime:700,clickEventForward:true});
+pf.loadFromHTML(book.querySelectorAll('.page'));
+const pg=document.getElementById('pg'), chips=document.getElementById('chips');
+chips.innerHTML=UNITS.map(u=>`<button class="chip" data-p="${u[0]}">${u[1]}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pf.turnToPage(+b.dataset.p-1);upd();window.scrollTo({top:0,behavior:'smooth'});});
+function upd(){const i=pf.getCurrentPageIndex();pg.textContent=(i+1)+' / '+N;let k=0;UNITS.forEach((u,j)=>{if(i+1>=u[0]||(i+2===u[0]&&pf.getOrientation()==='landscape'))k=j;});chips.querySelectorAll('.chip').forEach((c,j)=>{const on=j===k;if(on!==c.classList.contains('on')){c.classList.toggle('on',on);if(on)c.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}});}
+pf.on('flip',upd);pf.on('changeOrientation',upd);upd();
+document.getElementById('prev').onclick=()=>pf.flipPrev();
+document.getElementById('next').onclick=()=>pf.flipNext();
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+/* zoom */
+const zoom=document.getElementById('zoom'),zb=document.getElementById('zb'),zt=document.getElementById('zt');let zs=1;
+function zset(){const base=Math.min(window.innerWidth-16,zb.dataset.focus?1500:1100);zb.querySelectorAll('img').forEach(im=>im.style.width=Math.round(base*zs)+'px');}
+function focus(f){const t=TR.find(x=>x.f===f);zt.textContent=t?t.t:'';zb.dataset.focus='1';zb.innerHTML=`<img src="focus/${f}.jpg" alt="${t?t.t:''}"><p class="zhint">Xoay ngang điện thoại để xem chữ to hơn, hoặc bấm +</p>`;zs=1;zset();zoom.hidden=false;zb.scrollTo(0,0);document.body.style.overflow='hidden';}
+document.getElementById('zin').onclick=()=>{delete zb.dataset.focus;const i=pf.getCurrentPageIndex();const ps=[i];if(pf.getOrientation()==='landscape'&&i+1<N)ps.push(i+1);zt.textContent='Trang '+ps.map(x=>x+1).join(' – ');zb.innerHTML=ps.map(x=>`<img src="pages/p-${String(x+1).padStart(2,'0')}.jpg" alt="Trang ${x+1}">`).join('');zs=window.innerWidth<700?2:1;zset();zoom.hidden=false;zb.scrollTo(0,0);document.body.style.overflow='hidden';};
+document.getElementById('zp').onclick=()=>{zs=Math.min(4,zs+0.5);zset();};
+document.getElementById('zm').onclick=()=>{zs=Math.max(1,zs-0.5);zset();};
+document.getElementById('zx').onclick=()=>{zoom.hidden=true;zb.innerHTML='';document.body.style.overflow='';};
+/* view-only */
+['contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.tagName!=='INPUT')e.preventDefault();}));
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['s','p','u'].includes(k))e.preventDefault();},true);
+aud.setAttribute('controlsList','nodownload');aud.addEventListener('contextmenu',e=>e.preventDefault());
+/* player */
+const player=document.getElementById('player'),pp=document.getElementById('pp'),pname=document.getElementById('pname'),seek=document.getElementById('seek'),tm=document.getElementById('tm');
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+function mark(){document.querySelectorAll('[data-f]').forEach(b=>{const on=cur&&b.dataset.f===cur&&!aud.paused;b.classList.toggle('on',on&&b.classList.contains('au'));if(b.classList.contains('au'))b.innerHTML=on?PAUSE:PLAY;});pp.innerHTML=aud.paused?PLAY:PAUSE;}
+function play(f){
+  if(cur===f){aud.paused?aud.play().catch(()=>{}):aud.pause();return;}
+  focus(f);cur=f;aud.src='audio/'+f+'.mp3';const t=TR.find(x=>x.f===f);pname.textContent=t?t.t:f;player.hidden=false;seek.value=0;
+  aud.play().catch(()=>{pname.textContent='Không phát được audio, bấm lại thử nhé';});
+}
+['play','pause','ended'].forEach(e=>aud.addEventListener(e,mark));
+aud.addEventListener('timeupdate',()=>{if(aud.duration){seek.value=aud.currentTime/aud.duration*1000;tm.textContent=fmt(aud.currentTime)+' / '+fmt(aud.duration);}});
+seek.oninput=()=>{if(aud.duration)aud.currentTime=seek.value/1000*aud.duration;};
+pp.onclick=()=>{if(cur)play(cur);};
+document.getElementById('px').onclick=()=>{aud.pause();player.hidden=true;};
+const stopEv=e=>{if(e.target.closest('.au'))e.stopPropagation();};
+['mousedown','touchstart','pointerdown'].forEach(ev=>book.addEventListener(ev,stopEv,true));
+book.addEventListener('click',e=>{const b=e.target.closest('.au');if(b){e.preventDefault();e.stopPropagation();play(b.dataset.f);}},true);
+/* track list */
+const groups=[];
+TR.slice().sort((a,b)=>a.p-b.p||(a.k===b.k?0:(a.k==='T'?-1:1))).forEach(t=>{const u=t.t.split(' · ')[0];let g=groups.find(x=>x.u===u);if(!g)groups.push(g={u,items:[]});g.items.push(t);});
+document.getElementById('units').innerHTML=groups.map(g=>`<div class="unit"><b>${g.u}</b>${g.items.map(t=>`<button class="trk" data-f="${t.f}" data-p="${t.p}"><span class="dot ${t.k==='T'?'t':''}">${PLAY}</span><span class="lbl">${t.t.split(' · ').slice(1).join(' · ')||t.t}</span><em>trang ${t.p}</em></button>`).join('')}</div>`).join('');
+document.getElementById('units').addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;pf.flip(+b.dataset.p-1);play(b.dataset.f);window.scrollTo({top:0,behavior:'smooth'});});
+}
+</script>
+</body>
+</html>
